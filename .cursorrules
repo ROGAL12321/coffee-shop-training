@@ -1,0 +1,15 @@
+# Demo Coffee Shop — reguły projektu (legacy, Pages Router)
+
+## Konwencje
+- Router: wyłącznie `pages/` i `pages/api/` (brak `app/` w tej wersji startowej).
+- Dane: SQLite w `data/shop.db` (tworzone przy pierwszym starcie) przez `better-sqlite3`.
+- Nowe endpointy HTTP: preferuj walidację wejścia; unikaj konkatenacji SQL z parametrami użytkownika.
+- Nie usuwaj komentarzy `TRAINING:` bez świadomej refaktoryzacji podczas szkolenia.
+
+## Granice zmian
+- Refaktoryzacja migracyjna (App Router) powinna być wykonywana etapami; nie łącz migracji z dużą zmianą domenową w jednym commicie.
+- Przed usunięciem `FIXME` w `lib/products.ts` dodaj testy regresji sortowania.
+
+## Jakość
+- Po zmianach w logice: `npm run lint` i `npm test`.
+- Nie commituj plików `.env` ani bazy `data/*.db` (baza jest gitignored — utrzymuj spójność).

@@ -1,0 +1,14 @@
+---
+description: Zasady dla repozytorium szkoleniowego Demo Coffee Shop (legacy Next.js)
+globs: "**/*.{ts,tsx,js,jsx,md}"
+---
+
+# Kontekst
+
+To jest **celowo „legacy”** repozytorium do warsztatów Cursor (Pages Router, mieszane warstwy w komponentach).
+
+## Dla agenta
+
+- Nie proponuj migracji do `app/` dopóki użytkownik wyraźnie nie rozpocznie modułu migracji.
+- Zachowaj oznaczenia `TRAINING:` do momentu ćwiczeń bezpieczeństwa; potem pomóż je bezpiecznie usunąć.
+- Preferuj małe, weryfikowalne PR-y: najpierw testy lub kontrakt API, potem refaktoryzacja.
