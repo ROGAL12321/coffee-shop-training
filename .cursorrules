@@ -13,3 +13,29 @@
 ## Jakość
 - Po zmianach w logice: `npm run lint` i `npm test`.
 - Nie commituj plików `.env` ani bazy `data/*.db` (baza jest gitignored — utrzymuj spójność).
+
+## Mapa folderów projektu
+- `.cursor/` — konfiguracja AI projektu (hooki, skills i ustawienia pomocnicze dla agenta).
+- `components/` — komponenty UI wykorzystywane przez strony w `pages/`.
+- `data/` — lokalne dane aplikacji; runtime tworzy tu `shop.db` (nie commituj bazy).
+- `docs/` — dokumentacja architektury, migracji i materiałów szkoleniowych.
+- `lib/` — logika domenowa i pomocnicza (np. dostęp do DB, produkty, typy, helpery).
+- `pages/` — routing Pages Router: widoki (`pages/*.tsx`) oraz API (`pages/api/*.ts`).
+- `shared-workflows/` — współdzielone, tool-agnostic workflowy dla asystentów.
+- `styles/` — style globalne i per-view.
+- `coverage/` — artefakty raportów testów (traktuj jako output narzędzi).
+
+
+
+
+Zadanie na teraz
+
+1. Stworz skilla /create-doc, ktorego zadaniem bedzie tworzenie dokumentacji na podstawie obecnego kodu
+2. Stworz skilla /create-tests, ktory bedzie odpowiedzialny za stworzenie testow na podstawie obecnej funkcjonalnosci
+3. Stworz hooka, ktory zawsze zanim zacznie pracowac nad zmiana plikow przeczyta dokumentacje stworzona przez skilla
+4. Za pomoca trybu plan i agent dokonaj zmiany sposobu routingu z pages/router na app/router
+5. Pod koniec zaktualizuj dokumentacje, zmien testy i sprawdz czy dziala
+6. Jak dziala to zrob commit.
+
+
+Czas na zrobienie zadania: 30m

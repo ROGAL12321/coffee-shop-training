@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 import json
+import os
 import re
 import subprocess
 import sys
@@ -38,6 +39,29 @@ def compile_patterns() -> List[Tuple[str, re.Pattern]]:
     ]
 
 
+LOCK_PATH = os.path.join(".cursor", "hooks", ".sensitive-block.json")
+
+
+def write_lock(findings: List[Tuple[str, str]], command: str) -> None:
+    payload = {
+        "reason": "sensitive_data_detected",
+        "command": command,
+        "findings": [{"category": c, "sample": s} for c, s in findings[:10]],
+    }
+    with open(LOCK_PATH, "w", encoding="utf-8") as fh:
+        json.dump(payload, fh, ensure_ascii=True, indent=2)
+
+
+def read_lock() -> dict:
+    if not os.path.exists(LOCK_PATH):
+        return {}
+    try:
+        with open(LOCK_PATH, "r", encoding="utf-8") as fh:
+            return json.load(fh)
+    except Exception:
+        return {"reason": "sensitive_data_detected", "findings": []}
+
+
 def main() -> None:
     raw = sys.stdin.read().strip()
     if not raw:
@@ -49,8 +73,28 @@ def main() -> None:
         emit({"permission": "allow"})
 
     command = (payload.get("command") or "").strip()
-    if "create-branch-safe.sh" not in command:
+    normalized = re.sub(r"\s+", " ", command).lower()
+    protected_command = bool(
+        re.search(r"(create-branch-safe\.sh|\bgit\s+(add|commit|push|switch|checkout)\b)", normalized)
+    )
+
+    if not protected_command:
         emit({"permission": "allow"})
+
+    lock_payload = read_lock()
+    if lock_payload:
+        findings = lock_payload.get("findings", [])
+        preview = "; ".join(
+            [f"{item.get('category', 'unknown')}: {item.get('sample', '')}" for item in findings[:3]]
+        )
+        emit(
+            {
+                "permission": "deny",
+                "user_message": "Workflow zablokowany: wykryto dane wrazliwe. Nie kontynuuj branch/commit, najpierw decyzja uzytkownika.",
+                "agent_message": f"Sensitive-data lock is active. Existing findings: {preview or 'n/a'}",
+            },
+            code=2,
+        )
 
     staged = run(["git", "diff", "--cached", "--"])
     unstaged = run(["git", "diff", "--"])
@@ -72,11 +116,15 @@ def main() -> None:
 
     if findings:
         preview = "; ".join([f"{c}: {s}" for c, s in findings[:3]])
+        try:
+            write_lock(findings, command)
+        except Exception:
+            pass
         emit(
             {
                 "permission": "deny",
-                "user_message": "Branch creation blocked: sensitive data detected in staged/unstaged changes.",
-                "agent_message": f"Detected potential secrets/PII before branch creation. Examples: {preview}",
+                "user_message": "Workflow zablokowany: wykryto dane wrazliwe. Nie usuwaj ich automatycznie i nie ponawiaj branch/commit.",
+                "agent_message": f"Detected potential secrets/PII and created persistent lock. Examples: {preview}",
             },
             code=2,
         )

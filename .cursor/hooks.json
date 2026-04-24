@@ -4,7 +4,7 @@
     "beforeShellExecution": [
       {
         "command": "python3 .cursor/hooks/block-branch-on-sensitive.py",
-        "matcher": "create-branch-safe\\.sh",
+        "matcher": "create-branch-safe\\.sh|git\\s+(add|commit|push|switch|checkout)\\b",
         "timeout": 15,
         "failClosed": true
       },

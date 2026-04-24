@@ -54,6 +54,17 @@ Nie uruchamiaj automatycznie po zakonczeniu implementacji.
    - wypisz liste utworzonych commitow.
 7. Nie wykonuj `git push` (chyba ze uzytkownik wyraznie zmieni te zasade).
 
+## Twarda zasada: dane wrazliwe
+
+Jesli na dowolnym etapie (status/diff/hook) zostana wykryte potencjalne dane wrazliwe (sekrety/PII):
+- natychmiast przerwij workflow,
+- nie modyfikuj plikow w celu "naprawy" lub "ukrycia" danych,
+- nie usuwaj danych wrazliwych samodzielnie,
+- nie ponawiaj tworzenia brancha, `git add`, `git commit` ani innych krokow prowadzących do commita,
+- tylko poinformuj uzytkownika o blokadzie i czekaj na decyzje uzytkownika.
+
+Ta zasada ma priorytet nad cala reszta workflow.
+
 ## Reguly commit message (Conventional Commits)
 
 Uzywaj:
@@ -82,4 +93,5 @@ Preferencje:
 - commitowanie bez przejscia lint/test,
 - push mimo reguly "bez pusha",
 - tworzenie nowego brancha mimo bycia juz na branchu roboczym,
-- zbyt ogolne message typu "update code".
+- zbyt ogolne message typu "update code",
+- probowanie samodzielnego usuwania danych wrazliwych i ponawiania commita mimo blokady.
