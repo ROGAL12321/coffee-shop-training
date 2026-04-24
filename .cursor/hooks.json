@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "hooks": {
+    "beforeShellExecution": [
+      {
+        "command": "python3 .cursor/hooks/block-branch-on-sensitive.py",
+        "matcher": "create-branch-safe\\.sh",
+        "timeout": 15,
+        "failClosed": true
+      },
+      {
+        "command": ".cursor/hooks/safe-shell.py",
+        "timeout": 10
+      }
+    ],
+    "afterAgentResponse": [
+      {
+        "command": ".cursor/hooks/rtk-ai-hook.sh",
+        "matcher": "AgentResponse",
+        "timeout": 15
+      }
+    ]
+  }
+}
