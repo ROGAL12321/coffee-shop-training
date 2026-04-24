@@ -7,11 +7,11 @@ Aplikacja to mini e-commerce: katalog produktów, koszyk i fake checkout. Na pot
 ## Granice modułów
 
 
-| Warstwa                   | Odpowiedzialność                    | Główne pliki                  |
-| ------------------------- | ----------------------------------- | ----------------------------- |
-| **HTTP**                  | Mapowanie request/response, statusy | `pages/api/**/*.ts`           |
+| Warstwa                   | Odpowiedzialność                    | Główne pliki                   |
+| ------------------------- | ----------------------------------- | ------------------------------ |
+| **HTTP**                  | Mapowanie request/response, statusy | `pages/api/**/*.ts`            |
 | **Domena / persystencja** | Produkty, sortowanie (z `FIXME`)    | `lib/products.ts`, `lib/db.ts` |
-| **UI**                    | Formularze, lista, podgląd HTML     | `components/`*, `pages/*.tsx` |
+| **UI**                    | Formularze, lista, podgląd HTML     | `components/`*, `pages/*.tsx`  |
 
 
 ## Przepływ danych (typowy)
